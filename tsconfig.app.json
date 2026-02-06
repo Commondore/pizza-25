@@ -11,8 +11,6 @@
     "paths": {
       "@/*": ["src/*"],
       "@components/*": ["src/components/*"],
-      "@pages/*": ["src/pages/*"],
-      "@shared/*": ["src/shared/*"],
       "@interfaces/*": ["src/interfaces/*"]
     },
 
