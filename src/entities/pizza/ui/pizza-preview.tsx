@@ -9,11 +9,11 @@ interface Props extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDi
 const PizzaPreview: FC<Props> = ( { options, ...others } ) => {
 
   return (
-    <div className={`pizza pizza--${options.size}`} {...others}>
+    <div role="img" aria-label={`${options.size} pizza with ${options.toppings.join( ', ' )}`} className={`pizza pizza--${options.size}`} {...others}>
       {options.toppings.map( topping => (
-        <img key={topping} src={`pizza/${topping}-topping.svg`} alt={topping} className="pizza__topping" />
+        <img key={topping} src={`pizza/${topping}-topping.svg`} alt="" className="pizza__topping" />
       ) )}
-      <img src="pizza/pizza-body.svg" alt="Pizza" className="pizza__image" />
+      <img src="pizza/pizza-body.svg" alt="" className="pizza__image" />
     </div>
   );
 };

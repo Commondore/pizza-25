@@ -32,41 +32,48 @@ const PizzaBuilder: FC<Props> = ( { product, ...others } ) => {
 
   return (
     <form onSubmit={handleFormSubmit} onChange={handleFormChange} className="form" {...others}>
-      {product.options.toppings.map( item => (
-        <fieldset key={item.id} className="fieldset">
-          <div className="field">
-            <img src={`pizza/${item.id}-button.svg`} alt={item.title} className="field__image" aria-hidden="true" />
-            <input id={item.id} type="checkbox" name="topping" value={item.id} className="field__input" />
-            <label htmlFor={item.id} className="field__label field__label--with-image">
-              <span className="field__checkbox"></span>
-              <span>{item.title}</span>
-            </label>
-          </div>
-          <p className="fieldset__text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi perferendis ex, at cumque eos tenetur odit adipisci nesciunt voluptatem doloribus eaque, quibusdam rerum facere molestiae ea magnam veniam. Sapiente nostrum ex amet officia ullam provident quae iusto expedita eaque non!</p>
-        </fieldset>
-      ) )}
 
       <fieldset className="fieldset">
-        <div className="fieldset__grid">
-          {product.options.size.map( item => (
-            <div key={item.id} className="field">
-              <input id={item.id} type="radio" name="size" value={item.id} className="field__input" defaultChecked={item.id == size} />
-              <label htmlFor={item.id} className="field__label">
-                <span className="field__checkbox field__checkbox"></span>
+        <legend className="sr-only">Toppings</legend>
+        {product.options.toppings.map( item => (
+          <div key={item.id} className="box">
+            <div className="field">
+              <img src={`pizza/${item.id}-button.svg`} alt={item.title} className="field__image" aria-hidden="true" />
+              <input id={item.id} type="checkbox" name="topping" value={item.id} className="sr-only" />
+              <label htmlFor={item.id} className="field__label field__label--with-image">
+                <span className="field__checkbox"></span>
                 <span>{item.title}</span>
               </label>
             </div>
-          ) )}
-        </div>
-        <p className="fieldset__text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi perferendis ex, at cumque eos tenetur odit adipisci nesciunt voluptatem doloribus eaque, quibusdam rerum facere molestiae ea magnam veniam. Sapiente nostrum ex amet officia ullam provident quae iusto expedita eaque non!</p>
+            <p className="box__text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi perferendis ex, at cumque eos tenetur odit adipisci nesciunt voluptatem doloribus eaque, quibusdam rerum facere molestiae ea magnam veniam. Sapiente nostrum ex amet officia ullam provident quae iusto expedita eaque non!</p>
+          </div>
+        ) )}
       </fieldset>
 
       <fieldset className="fieldset">
+        <legend className="sr-only">Size</legend>
+        <div className="box">
+          <div className="box__grid">
+            {product.options.size.map( item => (
+              <div key={item.id} className="field">
+                <input id={item.id} type="radio" name="size" value={item.id} className="sr-only" defaultChecked={item.id == size} />
+                <label htmlFor={item.id} className="field__label">
+                  <span className="field__checkbox field__checkbox"></span>
+                  <span>{item.title}</span>
+                </label>
+              </div>
+            ) )}
+          </div>
+          <p className="box__text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi perferendis ex, at cumque eos tenetur odit adipisci nesciunt voluptatem doloribus eaque, quibusdam rerum facere molestiae ea magnam veniam. Sapiente nostrum ex amet officia ullam provident quae iusto expedita eaque non!</p>
+        </div>
+      </fieldset>
+
+      <div className="box">
         <div className="field">
           <button type="submit" className="field__button">Buy now for {calculatePrice( product, { size, toppings } )} som</button>
         </div>
-        <p className="fieldset__text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi perferendis ex, at cumque eos tenetur odit adipisci nesciunt voluptatem doloribus eaque, quibusdam rerum facere molestiae ea magnam veniam. Sapiente nostrum ex amet officia ullam provident quae iusto expedita eaque non!</p>
-      </fieldset>
+        <p className="box__text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Sequi perferendis ex, at cumque eos tenetur odit adipisci nesciunt voluptatem doloribus eaque, quibusdam rerum facere molestiae ea magnam veniam. Sapiente nostrum ex amet officia ullam provident quae iusto expedita eaque non!</p>
+      </div>
     </form>
   );
 };
