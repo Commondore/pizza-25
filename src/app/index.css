@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Nerko+One&display=swap');
 
+
+
+/* Global */
+
 html {
   font-size: calc( 100vw / 375 * 10 );
   font-family: 'Google Sans', sans-serif;
@@ -15,6 +19,10 @@ body {
   font-size: 1.6rem;
   line-height: 1.75;
 }
+
+
+
+/* Widget */
 
 .widget {
   padding: 0rem;
@@ -83,6 +91,7 @@ body {
 
 
 
+/* Pizza */
 
 .pizza {
   position: relative;
@@ -117,7 +126,7 @@ body {
 
 
 
-
+/* Form */
 
 .form {
   display: flex;
@@ -130,6 +139,10 @@ body {
     gap: 10rem;
   }
 }
+
+
+
+/* Fieldset */
 
 .fieldset__text {
   margin-top: 3rem;
@@ -148,6 +161,10 @@ body {
   flex-wrap: nowrap;
   justify-content: space-between;
 }
+
+
+
+/* Field */
 
 .field {
   position: relative;
