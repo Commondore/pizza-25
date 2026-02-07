@@ -1,4 +1,5 @@
-# Pizza shop
-### Учебный проект, по созданию конструктора пиццы
+# Pizza Builder
 
-![pizza shop](public/img/full.png)
+Учебный проект, по созданию конструктора пиццы.
+
+![screenshot](public/screenshot.png)
