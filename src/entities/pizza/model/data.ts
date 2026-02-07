@@ -14,7 +14,7 @@ export const pizza: Pizza = {
       { id: 'sausage', title: 'Sausage', price: 70 },
       { id: 'tomato', title: 'Tomato', price: 50 },
       { id: 'mushroom', title: 'Mushroom', price: 60 },
-      { id: 'pepperoni', title: 'Pepperoni', price: 40 },
+      { id: 'pepper', title: 'Pepper', price: 40 },
       { id: 'olive', title: 'Olive', price: 30 }
     ]
   }
